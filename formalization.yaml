@@ -1,0 +1,129 @@
+version: "v0.4"
+
+project:
+  name: "Abdollahi's Class-2 Theorem: Non-Inner Automorphisms of Order p"
+  description: >-
+    Standalone Lean 4 / Mathlib formalization of
+    `NonInnerAutomorphism.abdollahi_class_two_non_inner_order_p` from
+    `FormalConjectures/Wikipedia/NonInnerAutomorphism.lean` in
+    `google-deepmind/formal-conjectures`: every non-abelian finite p-group G
+    of nilpotency class 2 admits a non-inner automorphism of exact order p.
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20D45", "20D15"]
+
+sources:
+  - title: "Finite p-groups of class 2 have noninner automorphisms of order p"
+    authors:
+      - "Alireza Abdollahi"
+    id: "https://arxiv.org/abs/math/0608581"
+    type: "paper"
+    location: "J. Algebra 312 (2007), 876-879"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Primary paper proving that every finite non-abelian p-group of
+      nilpotency class 2 admits a non-inner automorphism of order p.
+  - title: "The Kourovka Notebook: Unsolved Problems in Group Theory, Problem 4.13"
+    authors:
+      - "Ya. G. Berkovich"
+    id: "https://en.wikipedia.org/wiki/Inner_automorphism"
+    type: "other"
+    location: "1973"
+    relationship: "background"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: >-
+      Original conjecture asking whether every finite non-abelian p-group
+      admits a non-inner automorphism of order p.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/eef6dee9d889a551dba1d506a43599ff56dd5291/FormalConjectures/Wikipedia/NonInnerAutomorphism.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0) of the target statement
+      `NonInnerAutomorphism.abdollahi_class_two_non_inner_order_p`
+      (which has a `sorry` body upstream).
+
+status:
+  scope: >-
+    Proved: `NonInnerAutomorphism.abdollahi_class_two_non_inner_order_p`,
+    showing that every finite non-abelian p-group G with
+    `commutator G <= Subgroup.center G` admits a non-inner automorphism of
+    exact order p.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "NonInnerAutomorphism.abdollahi_class_two_non_inner_order_p"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "AlpLab Cloud Agent Hub"
+      tool_setup: >-
+        AI agent wrote the Lean 4 proof against Mathlib on Lean v4.37.0-rc1 with
+        narrow Mathlib imports, and verified Solution against Challenge with
+        `lake comparator` across Lean default kernel, nanoda_bin, and con-ron.
+        No human edited the Lean source.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "0 USD (subscription-based usage)"
+        hardware: "one cloud virtual machine, used for compilation"
+      prompting_notes: >-
+        The human maintainer asked the agents to formalize statements tagged
+        `research solved` in google-deepmind/formal-conjectures with exact
+        upstream statement fidelity.
+  spend_usd: "0 USD (subscription-based usage)"
+  notes: >-
+    Produced by an AI agent and mechanically checked by Lean, nanoda_bin, and con-ron.
+    The human maintainer directed the work and is responsible for this repository,
+    but has not reviewed the Lean proof line by line.
+
+fidelity:
+  divergences: >-
+    `Challenge.lean` and `Solution.lean` state
+    `NonInnerAutomorphism.abdollahi_class_two_non_inner_order_p` verbatim from
+    `google-deepmind/formal-conjectures` at commit
+    `eef6dee9d889a551dba1d506a43599ff56dd5291`, replacing `FormalConjecturesUtil`
+    with narrow Mathlib imports.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Statement compared with the upstream file by exact match.
+    `lake comparator` from Lean v4.37.0-rc1 accepted Solution against Challenge
+    across Lean default kernel, nanoda_bin, and con-ron (18940 declarations
+    verified), permitting only propext, Classical.choice, and Quot.sound.
+    No human line-by-line proof review has been performed.
+
+alignment:
+  namespaces:
+    - "NonInnerAutomorphism"
+  statements:
+    - source: "A. Abdollahi (2007), Theorem 1, J. Algebra 312, 876-879, as stated in FormalConjectures/Wikipedia/NonInnerAutomorphism.lean"
+      lean: "NonInnerAutomorphism.abdollahi_class_two_non_inner_order_p"
+      module: "Solution"
+      status: "proved"
+      note: "Theorem statement identical to formal-conjectures."
+
+acknowledgements: >-
+  Mathlib; A. Abdollahi; Ya. G. Berkovich; google-deepmind/formal-conjectures
+  for the target statement.
